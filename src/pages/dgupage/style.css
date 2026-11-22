@@ -1,0 +1,507 @@
+/* Material 3 — outlined text fields (tokens tuned to app surface) */
+.set-page-root {
+  --md-sys-color-primary: #355e75;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-on-surface-variant: #49454f;
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-surface: #f2eae0;
+  --md-sys-color-shadow: rgba(31, 27, 36, 0.12);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-shape-corner-extra-small: 4px;
+}
+
+.m3-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 320px);
+  padding: 8px;
+  font-family: "Roboto", system-ui, -apple-system, sans-serif;
+  overflow-y: scroll;
+  margin: 0 10px;
+}
+
+.m3-outlined-text-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.m3-outlined-text-field:last-of-type {
+  margin-bottom: 8px;
+}
+
+.m3-field-with-action {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.m3-field-with-action .m3-outlined-text-field {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.m3-field-with-action__button {
+  flex: 0 0 auto;
+  height: 56px;
+  min-height: 56px;
+  margin: 0;
+}
+
+.m3-outlined-text-field__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.03125em;
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface);
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  outline: none;
+  caret-color: var(--md-sys-color-primary);
+  transition:
+    border-color 0.2s var(--md-sys-motion-easing-emphasized),
+    box-shadow 0.2s var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-outlined-text-field__input:hover {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+.m3-outlined-text-field__input:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 1px 2px var(--md-sys-color-shadow);
+}
+
+.m3-outlined-text-field__input--readonly {
+  cursor: default;
+  color: var(--md-sys-color-on-surface-variant);
+  background-color: color-mix(in srgb, var(--md-sys-color-surface) 92%, var(--md-sys-color-on-surface) 8%);
+}
+
+.m3-outlined-text-field__label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03125em;
+  color: var(--md-sys-color-on-surface-variant);
+  pointer-events: none;
+  background-color: var(--md-sys-color-surface);
+  padding: 0 4px;
+  transition:
+    top 0.2s var(--md-sys-motion-easing-emphasized),
+    left 0.2s var(--md-sys-motion-easing-emphasized),
+    transform 0.2s var(--md-sys-motion-easing-emphasized),
+    font-size 0.2s var(--md-sys-motion-easing-emphasized),
+    color 0.2s var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-outlined-text-field__input:focus ~ .m3-outlined-text-field__label,
+.m3-outlined-text-field__input:not(:placeholder-shown) ~ .m3-outlined-text-field__label {
+  top: 0;
+  left: 10px;
+  transform: translateY(-50%) scale(0.75);
+  font-size: 1rem;
+}
+
+.m3-outlined-text-field__input:focus ~ .m3-outlined-text-field__label {
+  color: var(--md-sys-color-primary);
+}
+
+.m3-outlined-text-field__input:not(:focus):not(:placeholder-shown) ~ .m3-outlined-text-field__label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Number fields — M3-style (no stepper chrome) */
+.m3-outlined-text-field__input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.m3-outlined-text-field__input[type="number"]::-webkit-outer-spin-button,
+.m3-outlined-text-field__input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Material 3 — select dropdowns */
+.m3-select-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.m3-select-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03125em;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-bottom: 4px;
+}
+
+.m3-select-field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.03125em;
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface);
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--md-sys-motion-easing-emphasized),
+    box-shadow 0.2s var(--md-sys-motion-easing-emphasized);
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2349454f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 24px;
+  padding-right: 40px;
+}
+
+.m3-select-field:hover {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+.m3-select-field:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 1px 2px var(--md-sys-color-shadow);
+}
+
+/* Material 3 — contained (filled) button */
+.m3-actions {
+  margin-top: 8px;
+}
+
+.m3-actions--top {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.m3-status {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0.00857em;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.m3-status--success {
+  color: color-mix(in srgb, var(--md-sys-color-primary) 85%, #000000 15%);
+}
+
+.m3-status--error {
+  color: #b3261e;
+}
+
+.m3-button {
+  font-family: inherit;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  user-select: none;
+
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.00857em;
+
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s var(--md-sys-motion-easing-emphasized),
+    filter 0.2s var(--md-sys-motion-easing-emphasized),
+    background-color 0.2s var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-button:focus {
+  outline: none;
+}
+
+.m3-button:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(53, 94, 117, 0.35),
+    0 1px 2px var(--md-sys-color-shadow);
+}
+
+.m3-field-with-action__button--base {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.m3-field-with-action__button--base:hover {
+  background-color: #f2f2f2;
+}
+
+.m3-field-with-action__button--catlist {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.m3-field-with-action__button--catlist:hover {
+  background-color: #242424;
+}
+
+.m3-button--full {
+  width: 100%;
+}
+
+.m3-button--filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: 0 1px 2px rgba(31, 27, 36, 0.2);
+}
+
+.m3-button--filled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transition: opacity 0.2s var(--md-sys-motion-easing-emphasized);
+}
+
+.m3-button--filled:hover {
+  filter: brightness(1.02);
+  box-shadow: 0 2px 4px rgba(31, 27, 36, 0.22);
+}
+
+.m3-button--filled:hover::before {
+  opacity: 1;
+}
+
+.m3-button--filled:active {
+  filter: brightness(0.98);
+}
+
+.m3-button:disabled,
+.m3-button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+/* Neobrutalist overrides */
+.set-page-root {
+  --nb-white: #fff;
+  --nb-black: #000;
+  --nb-gray: #f3f3f3;
+  color: var(--nb-black);
+}
+
+.m3-form {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.m3-outlined-text-field,
+.m3-select-group,
+.m3-field-with-action {
+  margin-bottom: 14px;
+}
+
+.m3-field-with-action {
+  gap: 10px;
+}
+
+.m3-field-with-action__button {
+  height: 50px;
+  min-height: 50px;
+}
+
+.m3-outlined-text-field__input,
+.m3-select-field {
+  min-height: 50px;
+  padding: 14px 12px;
+  border: 2px solid var(--nb-black);
+  border-radius: 0;
+  background-color: var(--nb-white);
+  color: var(--nb-black);
+  box-shadow: 3px 3px 0 var(--nb-black);
+  caret-color: var(--nb-black);
+  font-weight: 700;
+  letter-spacing: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.m3-select-field {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='square' stroke-linejoin='miter'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  padding-right: 40px;
+}
+
+.m3-outlined-text-field__input:hover,
+.m3-outlined-text-field__input:focus,
+.m3-select-field:hover,
+.m3-select-field:focus {
+  border-color: var(--nb-black);
+  background-color: var(--nb-gray);
+  box-shadow: 2px 2px 0 var(--nb-black);
+}
+
+.m3-outlined-text-field__input:focus,
+.m3-select-field:focus {
+  outline: 3px solid var(--nb-black);
+  outline-offset: 3px;
+}
+
+.m3-outlined-text-field__input--readonly {
+  background-color: var(--nb-gray);
+  color: var(--nb-black);
+}
+
+.m3-outlined-text-field__label,
+.m3-select-label {
+  background-color: var(--nb-white);
+  color: var(--nb-black);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.m3-outlined-text-field__input:focus ~ .m3-outlined-text-field__label,
+.m3-outlined-text-field__input:not(:focus):not(:placeholder-shown) ~ .m3-outlined-text-field__label {
+  color: var(--nb-black);
+}
+
+.m3-status {
+  color: var(--nb-black);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.m3-status--success,
+.m3-status--error {
+  color: var(--nb-black);
+}
+
+.m3-button {
+  min-height: 40px;
+  border: 2px solid var(--nb-black);
+  border-radius: 0;
+  background: var(--nb-white);
+  color: var(--nb-black);
+  box-shadow: 3px 3px 0 var(--nb-black);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow: visible;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.m3-button:focus-visible {
+  outline: 3px solid var(--nb-black);
+  outline-offset: 3px;
+  box-shadow: 3px 3px 0 var(--nb-black);
+}
+
+.m3-button--filled,
+.m3-field-with-action__button--catlist {
+  background-color: var(--nb-black);
+  color: var(--nb-white);
+  border-color: var(--nb-black);
+  box-shadow: 3px 3px 0 var(--nb-black);
+}
+
+.m3-field-with-action__button--base {
+  background-color: var(--nb-white);
+  color: var(--nb-black);
+  border-color: var(--nb-black);
+  box-shadow: 3px 3px 0 var(--nb-black);
+}
+
+.m3-button--filled::before {
+  display: none;
+}
+
+.m3-button:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--nb-black);
+  filter: none;
+}
+
+.m3-button--filled:hover:not(:disabled),
+.m3-field-with-action__button--catlist:hover:not(:disabled) {
+  background-color: var(--nb-black);
+}
+
+.m3-field-with-action__button--base:hover:not(:disabled) {
+  background-color: var(--nb-gray);
+}
+
+.m3-button:disabled,
+.m3-button[disabled] {
+  opacity: 0.45;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Flat neobrutalist refinement */
+.m3-outlined-text-field__input,
+.m3-select-field,
+.m3-button,
+.m3-button--filled,
+.m3-field-with-action__button--base,
+.m3-field-with-action__button--catlist {
+  box-shadow: none;
+}
+
+.m3-outlined-text-field__input,
+.m3-select-field,
+.m3-button {
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.m3-outlined-text-field__input:hover,
+.m3-outlined-text-field__input:focus,
+.m3-select-field:hover,
+.m3-select-field:focus {
+  box-shadow: none;
+}
+
+.m3-button:focus-visible {
+  box-shadow: none;
+}
+
+.m3-button:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}

@@ -1,0 +1,67 @@
+// import { useState } from "react";
+import "./App.css";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Save from "./pages/savepage/Save";
+import Navigation from "./components/navigation/Navigation";
+import Mainnav from "./components/main navigation/Mainnav";
+import Coming from "./pages/trail/Holder";
+
+//rgpage import
+import Rg from "./pages/rgpage/Rg";
+
+//waterepage import
+import Wtr from "./pages/wtrpage/Wtr";
+
+//tempering page import
+import Temp from "./pages/tempring/Temp";
+
+//dgu page import
+import Dgu from "./pages/dgupage/Dgu";
+
+const setPages = {
+  wtr: Wtr,
+  rg: Rg,
+  temp: Temp,
+  dgu: Dgu,
+};
+
+function MeasurementWorkspace({ category, activePage }) {
+  const SetPage = setPages[category] || Rg;
+
+  return (
+    <div className={`measurement-workspace measurement-workspace--${activePage}`}>
+      <section className="measurement-workspace__pane measurement-workspace__pane--set">
+        <SetPage key={`${category}-${activePage}`} category={category} />
+      </section>
+      <section className="measurement-workspace__pane measurement-workspace__pane--save">
+        <Save category={category} />
+      </section>
+    </div>
+  );
+}
+
+function App() {
+  // const [count, setCount] = useState(0);
+
+  return (
+    <div className="main_page_layout">
+      <Mainnav />
+      <div className="main_page">
+        <Routes>
+          <Route path="/" element={<Navigate to="/rg/set" replace />} />
+          <Route path="/wtr/set" element={<MeasurementWorkspace category="wtr" activePage="set" />} />
+          <Route path="/wtr/save" element={<MeasurementWorkspace category="wtr" activePage="save" />} />
+          <Route path="/rg/set" element={<MeasurementWorkspace category="rg" activePage="set" />} />
+          <Route path="/rg/save" element={<MeasurementWorkspace category="rg" activePage="save" />} />
+          <Route path="/temp/set" element={<MeasurementWorkspace category="temp" activePage="set" />} />
+          <Route path="/temp/save" element={<MeasurementWorkspace category="temp" activePage="save" />} />
+          <Route path="/dgu/set" element={<MeasurementWorkspace category="dgu" activePage="set" />} />
+          <Route path="/dgu/save" element={<MeasurementWorkspace category="dgu" activePage="save" />} />
+        </Routes>
+      </div>
+      <Navigation />
+    </div>
+  );
+}
+
+export default App;
