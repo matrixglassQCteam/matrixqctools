@@ -1,0 +1,62 @@
+.measurement-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 2px solid #000;
+  background: #fff;
+  text-align: center;
+}
+
+.measurement-qr__title {
+  margin: 0;
+  color: #000;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.measurement-qr__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.measurement-qr__content svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.measurement-qr__message {
+  margin: 0;
+  color: #000;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.measurement-qr__message--error {
+  color: #b3261e;
+  font-weight: 700;
+}
+
+.measurement-qr--collapsible {
+  align-items: stretch;
+  margin-top: 14px;
+  padding: 10px;
+  text-align: left;
+}
+
+.measurement-qr--collapsible summary {
+  color: #000;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.measurement-qr--collapsible[open] {
+  align-items: center;
+}

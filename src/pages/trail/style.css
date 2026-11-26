@@ -1,0 +1,236 @@
+.settings-page {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 18px;
+  overflow-y: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.settings-page *,
+.settings-page *::before,
+.settings-page *::after {
+  box-sizing: border-box;
+}
+
+.settings-page__header {
+  margin-bottom: 20px;
+}
+
+.settings-page__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-page__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.settings-account {
+  width: min(100%, 560px);
+  padding: 18px;
+  border: 3px solid #000;
+  background: #fff;
+}
+
+.settings-qr {
+  width: min(100%, 560px);
+  margin-top: 18px;
+  padding: 18px;
+  border: 3px solid #000;
+  background: #fff;
+}
+
+.settings-qr__reader {
+  width: 100%;
+  margin: 14px 0;
+  color: #000;
+}
+
+.settings-qr__reader button {
+  color: #000;
+}
+
+.settings-qr__preview {
+  display: grid;
+  gap: 10px;
+}
+
+.settings-qr__preview p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.settings-qr__warning {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.settings-qr__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.settings-qr__secondary {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.settings-qr__secondary:focus-visible,
+.settings-qr__reader button:focus-visible {
+  outline: 3px solid #48752c;
+  outline-offset: 3px;
+}
+
+.settings-qr__secondary:hover {
+  background: #f3f3f3;
+}
+
+.settings-qr__start {
+  width: 100%;
+}
+
+.settings-account__title {
+  margin: 0 0 14px;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.settings-account__message,
+.settings-account__note,
+.settings-account__error {
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+.settings-account__user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.settings-account__avatar {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  filter: brightness(0.45);
+}
+
+.settings-account__details {
+  min-width: 0;
+}
+
+.settings-account__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.settings-account__name img {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.settings-account__id {
+  margin: 0;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.settings-account__note {
+  margin: 14px 0 0;
+  font-size: 0.75rem;
+}
+
+.settings-account__error {
+  margin: 14px 0 0;
+  padding: 10px;
+  border: 2px solid #000;
+  font-weight: 700;
+}
+
+.settings-login {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-login__field {
+  display: grid;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.settings-login__input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.settings-login__input:focus-visible,
+.settings-login__submit:focus-visible {
+  outline: 3px solid #48752c;
+  outline-offset: 3px;
+}
+
+.settings-login__submit {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.settings-account__note,
+.settings-account__message,
+.settings-account__error,
+.settings-account__id,
+.settings-account__name,
+.settings-account__title,
+.settings-page__title,
+.settings-page__eyebrow {
+  color: #000;
+}
+
+.settings-login__submit:hover {
+  background: #333;
+}
+
+@media (min-width: 1024px) {
+  .settings-page {
+    padding: 22px;
+  }
+}

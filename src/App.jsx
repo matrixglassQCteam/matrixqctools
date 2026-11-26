@@ -1,6 +1,6 @@
 // import { useState } from "react";
 import "./App.css";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Save from "./pages/savepage/Save";
 import Navigation from "./components/navigation/Navigation";
 import Mainnav from "./components/main navigation/Mainnav";
@@ -42,9 +42,11 @@ function MeasurementWorkspace({ category, activePage }) {
 
 function App() {
   // const [count, setCount] = useState(0);
+  const location = useLocation();
+  const isSettingsPage = location.pathname.startsWith("/settings");
 
   return (
-    <div className="main_page_layout">
+    <div className={`main_page_layout${isSettingsPage ? " main_page_layout--settings" : ""}`}>
       <Mainnav />
       <div className="main_page">
         <Routes>
@@ -57,6 +59,7 @@ function App() {
           <Route path="/temp/save" element={<MeasurementWorkspace category="temp" activePage="save" />} />
           <Route path="/dgu/set" element={<MeasurementWorkspace category="dgu" activePage="set" />} />
           <Route path="/dgu/save" element={<MeasurementWorkspace category="dgu" activePage="save" />} />
+          <Route path="/settings" element={<Coming />} />
         </Routes>
       </div>
       <Navigation />

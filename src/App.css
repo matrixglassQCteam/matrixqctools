@@ -41,6 +41,10 @@ textarea {
     overflow: hidden;
 }
 
+.main_page_layout--settings .main_page {
+    grid-row: 2 / 13;
+}
+
 .measurement-workspace {
     width: 100%;
     height: 100%;

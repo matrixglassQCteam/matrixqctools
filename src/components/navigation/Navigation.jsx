@@ -9,6 +9,11 @@ function Navigation() {
   // Extract category from current path
   const pathParts = location.pathname.split('/');
   const category = pathParts[1]; // e.g., "wtr", "rg", "temp", "dgu"
+
+  if (category === "settings") {
+    return null;
+  }
+
   // console.log("Current category:", category);
   
   const setPath = `/${category}/set`;

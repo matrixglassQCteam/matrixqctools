@@ -2,6 +2,7 @@ import "./style.css";
 import { useEffect, useState } from "react";
 import { addMeasurement, getLatestDguMaterialBatch, saveDguMaterialBatch } from "../../lib/indexedDb";
 import { copyMeasurementToClipboard } from "../../lib/measurementClipboard";
+import MeasurementQrCode from "../../components/measurement/MeasurementQrCode";
 
 const EMPTY_OPTIONAL_VALUE = "--";
 const EMPTY_DISPLAY_VALUES = new Set([EMPTY_OPTIONAL_VALUE, "—", "â€”", "Ã¢â‚¬â€"]);
@@ -53,7 +54,7 @@ export default function Dgu({ category }) {
   const isLamiDgu = normalizeGlassType(glassType) === "LAMI+DGU";
   const [shouldLoadLatestMaterialValues, setShouldLoadLatestMaterialValues] = useState(() => {
     const hasDraftMaterialValues = Boolean((draft?.base ?? "").trim() || (draft?.catlist ?? "").trim());
-    return !hasDraftMaterialValues;
+    return !draft?.__matrixQcQrImported && !hasDraftMaterialValues;
   });
 
   // Load measurement data from save page
@@ -707,6 +708,38 @@ export default function Dgu({ category }) {
             </div>
           ) : null}
         </div>
+        <MeasurementQrCode
+          category={category}
+          values={{
+            sfo,
+            customer,
+            project,
+            standerd,
+            glassType,
+            firstGlass,
+            spacerThickness,
+            bite,
+            secondGlass,
+            interlayerType,
+            interlayerThickness,
+            thirdGlass,
+            width,
+            height,
+            edgeDeletion,
+            edgeDeletionInput: edgeDeletion,
+            parallelism,
+            parallelismInput: parallelism,
+            measuredSiliconeBite,
+            measuredSiliconeBiteInput: measuredSiliconeBite,
+            totalBite,
+            totalBiteInput: totalBite,
+            make,
+            deltaT,
+            deltaTInput: deltaT,
+            base,
+            catlist,
+          }}
+        />
       </div>
     </>
   );

@@ -7,6 +7,7 @@ import {
   MEASUREMENTS_CHANGED_EVENT,
 } from "../../lib/indexedDb";
 import { formatMeasurementForClipboard } from "../../lib/measurementClipboard";
+import MeasurementQrCode from "../../components/measurement/MeasurementQrCode";
 
 function formatTime12hr(isoString) {
   const d = new Date(isoString);
@@ -433,6 +434,11 @@ export default function Save({ category }) {
               <div className="m3-card__rows">
                 {renderCardRows(m, category)}
               </div>
+              <MeasurementQrCode
+                collapsible
+                category={category === "rg" && m.glassCategory === "cp" ? "cp" : category}
+                values={m}
+              />
             </li>
           ))}
         </ul>

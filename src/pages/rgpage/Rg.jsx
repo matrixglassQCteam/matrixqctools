@@ -2,6 +2,7 @@ import "./style.css";
 import { useEffect, useMemo, useState } from "react";
 import { addMeasurement } from "../../lib/indexedDb";
 import { copyMeasurementToClipboard } from "../../lib/measurementClipboard";
+import MeasurementQrCode from "../../components/measurement/MeasurementQrCode";
 
 export default function Set({ category }) {
   const draftKey = `rg-form-draft-${category || "rg"}`;
@@ -328,6 +329,19 @@ export default function Set({ category }) {
             </div>
           ) : null}
         </div>
+        <MeasurementQrCode
+          category={glassCategory === "cp" ? "cp" : category || "rg"}
+          values={{
+            sfo,
+            customer,
+            standerd,
+            glassType,
+            glassThickness,
+            glassCategory,
+            width,
+            height,
+          }}
+        />
       </div>
     </>
   );

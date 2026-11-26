@@ -2,6 +2,7 @@ import "./style.css";
 import { useEffect, useState } from "react";
 import { addMeasurement } from "../../lib/indexedDb";
 import { copyMeasurementToClipboard } from "../../lib/measurementClipboard";
+import MeasurementQrCode from "../../components/measurement/MeasurementQrCode";
 
 const EMPTY_OPTIONAL_VALUE = "--";
 const EMPTY_DISPLAY_VALUES = new Set([EMPTY_OPTIONAL_VALUE, "—", "â€”", "Ã¢â‚¬â€"]);
@@ -532,6 +533,34 @@ export default function Temp({ category }) {
             </div>
           ) : null}
         </div>
+        <MeasurementQrCode
+          category={category}
+          values={{
+            sfo,
+            customer,
+            project,
+            standerd,
+            width,
+            height,
+            specThickness,
+            glassType,
+            glassTemp,
+            glassProcessing,
+            zebra,
+            rollerwave,
+            rollerwaveInput: rollerwave,
+            edgeLift,
+            edgeLiftInput: edgeLift,
+            overallBow,
+            overallBowInput: overallBow,
+            fragmentation,
+            fragmentationInput: fragmentation,
+            stress,
+            stressInput: stress,
+            handoverTo,
+            operator,
+          }}
+        />
       </div>
     </>
   );
