@@ -1,0 +1,17 @@
+.sample-type-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.sample-type-select label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sample-type-select select {
+  cursor: pointer;
+}

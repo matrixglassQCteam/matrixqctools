@@ -1,7 +1,7 @@
 const DB_NAME = "sub-route-db";
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 const DEFAULT_CATEGORY = "rg";
-const CATEGORIES = ["wtr", "rg", "cp", "temp", "dgu"];
+const CATEGORIES = ["wtr", "rg", "cp", "temp", "dgu", "sample"];
 export const MEASUREMENTS_CHANGED_EVENT = "matrix-qc:measurements-changed";
 const LEGACY_STORE_NAME = "measurements";
 const DGU_MATERIAL_STORES = {
@@ -104,6 +104,16 @@ function openDb() {
         const cpStoreName = getStoreName("cp");
         if (!db.objectStoreNames.contains(cpStoreName)) {
           db.createObjectStore(cpStoreName, {
+            keyPath: "id",
+            autoIncrement: true,
+          });
+        }
+      }
+
+      if (oldVersion < 6) {
+        const sampleStoreName = getStoreName("sample");
+        if (!db.objectStoreNames.contains(sampleStoreName)) {
+          db.createObjectStore(sampleStoreName, {
             keyPath: "id",
             autoIncrement: true,
           });
@@ -223,6 +233,43 @@ export async function addMeasurement(measurement, category = null) {
     };
     tx.onabort = () => {
       reject(tx.error ?? req.error);
+      db.close();
+    };
+  });
+}
+
+export async function updateMeasurementById(id, updates, category = null) {
+  const db = await openDb();
+
+  return new Promise((resolve, reject) => {
+    const storeName = getStoreName(category);
+    const tx = db.transaction(storeName, "readwrite");
+    const store = tx.objectStore(storeName);
+    const getRequest = store.get(id);
+    let updateError = null;
+
+    getRequest.onsuccess = () => {
+      if (!getRequest.result) {
+        updateError = new Error("Could not find the saved measurement to update.");
+        tx.abort();
+        return;
+      }
+
+      store.put({ ...getRequest.result, ...updates, id });
+    };
+    getRequest.onerror = () => reject(getRequest.error);
+
+    tx.oncomplete = () => {
+      db.close();
+      window.dispatchEvent(new Event(MEASUREMENTS_CHANGED_EVENT));
+      resolve();
+    };
+    tx.onerror = () => {
+      reject(updateError ?? tx.error ?? getRequest.error);
+      db.close();
+    };
+    tx.onabort = () => {
+      reject(updateError ?? tx.error ?? getRequest.error);
       db.close();
     };
   });

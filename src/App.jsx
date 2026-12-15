@@ -10,7 +10,7 @@ import Coming from "./pages/trail/Holder";
 import Rg from "./pages/rgpage/Rg";
 
 //waterepage import
-import Wtr from "./pages/wtrpage/Wtr";
+import Sample from "./pages/samplepage/Sample";
 
 //tempering page import
 import Temp from "./pages/tempring/Temp";
@@ -19,7 +19,7 @@ import Temp from "./pages/tempring/Temp";
 import Dgu from "./pages/dgupage/Dgu";
 
 const setPages = {
-  wtr: Wtr,
+  sample: Sample,
   rg: Rg,
   temp: Temp,
   dgu: Dgu,
@@ -51,8 +51,8 @@ function App() {
       <div className="main_page">
         <Routes>
           <Route path="/" element={<Navigate to="/rg/set" replace />} />
-          <Route path="/wtr/set" element={<MeasurementWorkspace category="wtr" activePage="set" />} />
-          <Route path="/wtr/save" element={<MeasurementWorkspace category="wtr" activePage="save" />} />
+          <Route path="/sample/set" element={<MeasurementWorkspace category="sample" activePage="set" />} />
+          <Route path="/sample/save" element={<MeasurementWorkspace category="sample" activePage="save" />} />
           <Route path="/rg/set" element={<MeasurementWorkspace category="rg" activePage="set" />} />
           <Route path="/rg/save" element={<MeasurementWorkspace category="rg" activePage="save" />} />
           <Route path="/temp/set" element={<MeasurementWorkspace category="temp" activePage="set" />} />

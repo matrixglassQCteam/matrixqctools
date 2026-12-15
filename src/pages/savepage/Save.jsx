@@ -5,8 +5,10 @@ import {
   deleteMeasurementsByIds,
   listMeasurements,
   MEASUREMENTS_CHANGED_EVENT,
+  updateMeasurementById,
 } from "../../lib/indexedDb";
 import { formatMeasurementForClipboard } from "../../lib/measurementClipboard";
+import { getSampleFields, SAMPLE_TYPES } from "../../lib/sampleMeasurement";
 import MeasurementQrCode from "../../components/measurement/MeasurementQrCode";
 
 function formatTime12hr(isoString) {
@@ -91,7 +93,7 @@ function getSearchableText(m) {
 }
 
 function formatCardData(m, category) {
-  if (category === "temp") {
+  if (category === "sample" || category === "temp") {
     return formatMeasurementForClipboard(m, category);
   } else if (category === "dgu") {
     return formatMeasurementForClipboard(m, category);
@@ -126,7 +128,13 @@ function renderCardField(label, value) {
 function renderCardRows(m, category) {
   let rows;
 
-  if (category === "temp") {
+  if (category === "sample") {
+    const typeLabel = SAMPLE_TYPES.find(({ value }) => value === m.type)?.label || m.type || "—";
+    rows = [
+      ["Type", typeLabel],
+      ...getSampleFields(m.type).map(({ key, label }) => [label, m[key] || "—"]),
+    ];
+  } else if (category === "temp") {
     rows = [
       ["SFO", m.sfo || "—"],
       ["Customer", m.customer || "—"],
@@ -200,6 +208,10 @@ export default function Save({ category }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [deletingSampleId, setDeletingSampleId] = useState(null);
+  const [updatingSampleId, setUpdatingSampleId] = useState(null);
+  const [sampleStageDrafts, setSampleStageDrafts] = useState({});
+  const [sampleActionError, setSampleActionError] = useState("");
   const [copySuccess, setCopySuccess] = useState(false);
   const [selectedDate, setSelectedDate] = useState(() => formatDateInputValue());
   const [searchQuery, setSearchQuery] = useState("");
@@ -308,6 +320,56 @@ export default function Save({ category }) {
     setSubmittedSearchQuery(searchQuery.trim());
   };
 
+  const onUpdateSampleStage = async (measurement) => {
+    const stage = (sampleStageDrafts[measurement.id] ?? measurement.stage ?? "").trim();
+    if (!stage) {
+      setSampleActionError("Please enter a stage before updating.");
+      return;
+    }
+
+    setUpdatingSampleId(measurement.id);
+    setSampleActionError("");
+    try {
+      const updatedStage = stage.toUpperCase();
+      await updateMeasurementById(measurement.id, { stage: updatedStage }, category);
+      setItems((currentItems) =>
+        currentItems.map((item) =>
+          item.id === measurement.id ? { ...item, stage: updatedStage } : item,
+        ),
+      );
+      setSampleStageDrafts((currentDrafts) => {
+        const nextDrafts = { ...currentDrafts };
+        delete nextDrafts[measurement.id];
+        return nextDrafts;
+      });
+    } catch (err) {
+      setSampleActionError(err instanceof Error ? err.message : "Could not update sample stage.");
+    } finally {
+      setUpdatingSampleId(null);
+    }
+  };
+
+  const onDeleteSample = async (measurement) => {
+    const confirmed = window.confirm("Delete this sample record? This cannot be undone.");
+    if (!confirmed) return;
+
+    setDeletingSampleId(measurement.id);
+    setSampleActionError("");
+    try {
+      await deleteMeasurementsByIds([measurement.id], category);
+      setItems((currentItems) => currentItems.filter((item) => item.id !== measurement.id));
+      setSampleStageDrafts((currentDrafts) => {
+        const nextDrafts = { ...currentDrafts };
+        delete nextDrafts[measurement.id];
+        return nextDrafts;
+      });
+    } catch (err) {
+      setSampleActionError(err instanceof Error ? err.message : "Could not delete sample record.");
+    } finally {
+      setDeletingSampleId(null);
+    }
+  };
+
   const onDeleteAll = async () => {
     if (dateFilteredItems.length === 0) return;
 
@@ -384,11 +446,23 @@ export default function Save({ category }) {
           type="button"
           className="m3-save-delete-all"
           onClick={onDeleteAll}
-          disabled={loading || dateFilteredItems.length === 0 || deleting}
+          disabled={
+            loading ||
+            dateFilteredItems.length === 0 ||
+            deleting ||
+            deletingSampleId !== null ||
+            updatingSampleId !== null
+          }
         >
           {deleting ? "Deleting…" : "Delete all"}
         </button>
       </div>
+
+      {sampleActionError ? (
+        <p className="m3-save-list__state m3-save-list__state--error" role="alert">
+          {sampleActionError}
+        </p>
+      ) : null}
 
       {loading ? (
         <p className="m3-save-list__state">Loading…</p>
@@ -429,16 +503,62 @@ export default function Save({ category }) {
                       <path d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" fill="currentColor"/>
                     </svg>
                   </button>
+                  {category === "sample" ? (
+                    <button
+                      type="button"
+                      className="m3-card__delete-btn"
+                      onClick={() => onDeleteSample(m)}
+                      disabled={deletingSampleId !== null || updatingSampleId !== null}
+                      aria-label={`Delete sample record ${m.id}`}
+                      title="Delete this sample record"
+                    >
+                      {deletingSampleId === m.id ? "Deleting…" : "Delete"}
+                    </button>
+                  ) : null}
                 </div>
               </div>
               <div className="m3-card__rows">
                 {renderCardRows(m, category)}
               </div>
-              <MeasurementQrCode
-                collapsible
-                category={category === "rg" && m.glassCategory === "cp" ? "cp" : category}
-                values={m}
-              />
+              {category === "sample" ? (
+                <div className="m3-sample-stage">
+                  <label htmlFor={`sample-stage-${m.id}`}>Stage</label>
+                  <div className="m3-sample-stage__controls">
+                    <input
+                      id={`sample-stage-${m.id}`}
+                      className="m3-sample-stage__input"
+                      type="text"
+                      value={sampleStageDrafts[m.id] ?? m.stage ?? ""}
+                      onChange={(event) =>
+                        setSampleStageDrafts((currentDrafts) => ({
+                          ...currentDrafts,
+                          [m.id]: event.target.value.toUpperCase(),
+                        }))
+                      }
+                      autoComplete="off"
+                    />
+                    <button
+                      type="button"
+                      className="m3-sample-stage__button"
+                      onClick={() => onUpdateSampleStage(m)}
+                      disabled={
+                        updatingSampleId !== null ||
+                        deletingSampleId !== null ||
+                        (sampleStageDrafts[m.id] ?? m.stage ?? "").trim() === ""
+                      }
+                    >
+                      {updatingSampleId === m.id ? "Updating…" : "Update stage"}
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+              {category !== "sample" ? (
+                <MeasurementQrCode
+                  collapsible
+                  category={category === "rg" && m.glassCategory === "cp" ? "cp" : category}
+                  values={m}
+                />
+              ) : null}
             </li>
           ))}
         </ul>

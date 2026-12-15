@@ -1,3 +1,5 @@
+import { getSampleFields, SAMPLE_TYPES } from "./sampleMeasurement";
+
 const EMPTY_DISPLAY_VALUES = new Set(["--", "—", "â€”", "Ã¢â‚¬â€", "ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â"]);
 
 function hasClipboardValue(value) {
@@ -26,6 +28,14 @@ function stripDisplayUnit(value, unitPattern) {
 }
 
 export function formatMeasurementForClipboard(m, category) {
+  if (category === "sample") {
+    const typeLabel = SAMPLE_TYPES.find(({ value }) => value === m.type)?.label || m.type || "—";
+    const fields = getSampleFields(m.type)
+      .map(({ key, label }) => `${label}: ${getDisplayValue(m[key])}`);
+
+    return [`Type: ${typeLabel}`, `Stage: ${getDisplayValue(m.stage)}`, ...fields].join("\n\n");
+  }
+
   if (category === "temp") {
     const width = getDisplayValue(m.width);
     const height = getDisplayValue(m.height);

@@ -8,7 +8,7 @@ function Navigation() {
   
   // Extract category from current path
   const pathParts = location.pathname.split('/');
-  const category = pathParts[1]; // e.g., "wtr", "rg", "temp", "dgu"
+  const category = pathParts[1]; // e.g., "sample", "rg", "temp", "dgu"
 
   if (category === "settings") {
     return null;
@@ -21,10 +21,10 @@ function Navigation() {
 
   return (
     <nav>
-      <NavLink to={setPath}>
+      <NavLink to={setPath} aria-label={`${category} set`} title={`${category} set`}>
         <img src={SaveIcon} alt="Set measurements" width="30px" height="30px" />
       </NavLink>
-      <NavLink to={savePath}>
+      <NavLink to={savePath} aria-label={`${category} save`} title={`${category} save`}>
         <img src={Delete} alt="View saved measurements" width="30px" height="30px" />
       </NavLink>
     </nav>
