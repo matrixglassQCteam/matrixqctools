@@ -1,4 +1,4 @@
-import { Link, useLocation, NavLink } from "react-router-dom";
+import { useLocation, NavLink } from "react-router-dom";
 import "./style.css";
 import SaveIcon from "../../assets/save.svg";
 import Delete from "../../assets/delete.svg";
@@ -20,7 +20,7 @@ function Navigation() {
   const savePath = `/${category}/save`;
 
   return (
-    <nav>
+    <nav className="navigation" aria-label="Measurement views">
       <NavLink to={setPath} aria-label={`${category} set`} title={`${category} set`}>
         <img src={SaveIcon} alt="Set measurements" width="30px" height="30px" />
       </NavLink>

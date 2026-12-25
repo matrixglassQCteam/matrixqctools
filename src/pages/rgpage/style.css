@@ -1,16 +1,3 @@
-/* Material 3 — outlined text fields (tokens tuned to app surface) */
-.set-page-root {
-  --md-sys-color-primary: #355e75;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-on-surface: #1d1b20;
-  --md-sys-color-on-surface-variant: #49454f;
-  --md-sys-color-outline: #79747e;
-  --md-sys-color-surface: #f2eae0;
-  --md-sys-color-shadow: rgba(31, 27, 36, 0.12);
-  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
-  --md-sys-shape-corner-extra-small: 4px;
-}
-
 .m3-form {
   display: flex;
   flex-direction: column;

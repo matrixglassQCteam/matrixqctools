@@ -1,63 +1,60 @@
 .mainnav {
-    grid-area: 1 / 2 / 2 / 12;
+    grid-area: 3 / 2 / 4 / 12;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    gap: 10px;
-    margin: 8px 14px 12px;
-    padding: 6px 10px;
-    border: 3px solid #000;
-    border-radius: 0;
-    background: #fff;
-    box-shadow: none;
-    color: #000;
+    gap: 8px;
+    margin: 0 12px 4px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container);
+    box-shadow: 0 1px 3px var(--md-sys-color-shadow);
 }
 
 .mainnav a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
+    width: 38px;
     height: 36px;
-    border: 2px solid #000;
-    border-radius: 0;
-    background: #fff;
-    box-shadow: none;
-    transition: background-color 0.12s ease, color 0.12s ease;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    transition: background-color 0.2s var(--md-sys-motion-easing-emphasized);
 }
 
 .mainnav a:hover {
-    background: #f3f3f3;
+    background: var(--md-sys-color-surface-container-high);
 }
 
 .mainnav a:focus-visible {
-    outline: 3px solid #000;
-    outline-offset: 3px;
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
 }
 
 .mainnav img {
-    width: 21px;
-    height: 21px;
-    opacity: 1;
-    filter: brightness(0);
-    transition: filter 0.12s ease, transform 0.12s ease;
+    width: 20px;
+    height: 20px;
+    opacity: 0.72;
+    filter: brightness(0) invert(0.86);
+    transition: filter 0.2s var(--md-sys-motion-easing-emphasized), opacity 0.2s ease;
 }
 
 .mainnav a:hover img,
 .mainnav a:focus-visible img {
-    transform: none;
+    opacity: 1;
 }
 
 .mainnav .active {
-    background: #000;
-    box-shadow: none;
-    transform: none;
+    background: var(--md-sys-color-primary-container);
 }
 
 .mainnav .active img {
-    filter: brightness(0) invert(1);
+    opacity: 1;
+    filter: brightness(0) saturate(100%) invert(86%) sepia(13%) saturate(940%) hue-rotate(207deg) brightness(104%) contrast(101%);
 }
 
 .mainnav .active:hover {
-    background: #000;
+    background: var(--md-sys-color-primary-container);
 }

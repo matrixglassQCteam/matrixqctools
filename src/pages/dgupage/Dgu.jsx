@@ -324,7 +324,7 @@ export default function Dgu({ category }) {
         <div className="m3-actions m3-actions--top">
           <button
             type="button"
-            className="m3-button m3-button--filled m3-button--full"
+            className="m3-button m3-button--filled m3-button--clear m3-button--full"
             onClick={onClear}
           >
             Clear
@@ -694,7 +694,7 @@ export default function Dgu({ category }) {
         <div className="m3-actions">
           <button
             type="button"
-            className="m3-button m3-button--filled m3-button--full"
+            className="m3-button m3-button--filled m3-button--save m3-button--full"
             onClick={onSave}
           >
             Save

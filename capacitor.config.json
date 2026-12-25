@@ -1,0 +1,9 @@
+{
+  "appId": "com.matrixqctools.app",
+  "appName": "Matrix QC Tools",
+  "webDir": "dist",
+  "server": {
+    "url": "https://matrixqctools.vercel.app",
+    "cleartext": false
+  }
+}
